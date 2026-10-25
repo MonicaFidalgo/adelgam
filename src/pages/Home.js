@@ -4,7 +4,7 @@ import Details from "../components/Details";
 import Projects from "../components/Projects";
 import bannerImage from "../assets/adelgam-real-state.webp";
 import details from "../data/details.json";
-import image1 from "../assets/image-1.png";
+import image1 from "../assets/image-1.webp";
 import image2 from "../assets/penthouse-lux-terrace-exterior.webp";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
