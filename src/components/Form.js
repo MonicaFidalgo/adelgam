@@ -23,6 +23,8 @@ const Form = () => {
   // Consentimento RGPD: comeca sempre desmarcado
   const [consent, setConsent] = useState(false);
   const [consentError, setConsentError] = useState(false);
+  // Honeypot (como no Portas do Tejo): campo escondido que so' um robo preenche
+  const [website, setWebsite] = useState("");
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -36,6 +38,12 @@ const Form = () => {
     event.preventDefault();
     if (!consent) {
       setConsentError(true);
+      return;
+    }
+    if (website.trim()) {
+      // robo: finge que enviou e nao manda nada
+      setFormStatus("success");
+      setFormState(initialFormState);
       return;
     }
     setSubmitting(true);
@@ -76,6 +84,21 @@ const Form = () => {
         </div>
       ) : (
         <form onSubmit={submitForm}>
+          <div
+            aria-hidden="true"
+            style={{ position: "absolute", left: "-10000px", width: "1px", height: "1px", overflow: "hidden" }}
+          >
+            <label htmlFor="website">Website</label>
+            <input
+              type="text"
+              id="website"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+            />
+          </div>
           <Row>
             <Col lg={6}>
               <input
