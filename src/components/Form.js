@@ -23,7 +23,8 @@ const Form = () => {
   // Consentimento RGPD: comeca sempre desmarcado
   const [consent, setConsent] = useState(false);
   const [consentError, setConsentError] = useState(false);
-  // Honeypot (como no Portas do Tejo): campo escondido que so' um robo preenche
+  // Honeypot (como no Portas do Tejo): campo escondido que so' um robo preenche;
+  // nome invulgar para o preenchimento automatico do browser nao lhe tocar
   const [website, setWebsite] = useState("");
 
   const handleChange = (event) => {
@@ -88,11 +89,11 @@ const Form = () => {
             aria-hidden="true"
             style={{ position: "absolute", left: "-10000px", width: "1px", height: "1px", overflow: "hidden" }}
           >
-            <label htmlFor="website">Website</label>
+            <label htmlFor="hp_nao_preencher">Deixar em branco</label>
             <input
               type="text"
-              id="website"
-              name="website"
+              id="hp_nao_preencher"
+              name="hp_nao_preencher"
               tabIndex={-1}
               autoComplete="off"
               value={website}
